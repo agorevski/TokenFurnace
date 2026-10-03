@@ -1,0 +1,8 @@
+hardware:
+  name: "4x Quadro RTX 8000"
+  gpus: 4
+  gpu_memory_gb: 48
+  compute_capability: "7.5"
+  preferred_single_gpu: 3
+  preferred_nvlink_pair: [2, 3]
+  nvlink_pairs: [[0, 1], [2, 3]]

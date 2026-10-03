@@ -1,0 +1,7 @@
+pyyaml
+nvidia-ml-py
+httpx
+psutil
+fastapi
+uvicorn
+pydantic

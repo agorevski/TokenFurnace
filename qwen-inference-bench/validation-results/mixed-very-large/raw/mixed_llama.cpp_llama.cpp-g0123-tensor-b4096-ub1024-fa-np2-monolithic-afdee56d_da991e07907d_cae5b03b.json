@@ -1,0 +1,316 @@
+{
+  "benchmark": "mixed",
+  "engine": "llama.cpp",
+  "model": "Qwen3.8-27B-Q4_K_M",
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "architecture": "monolithic",
+  "config_id": "llama.cpp-g0123-tensor-b4096-ub1024-fa-np2-monolithic-afdee56d",
+  "config": {
+    "engine": "llama.cpp",
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ctx_size": 262144,
+    "batch_size": 4096,
+    "ubatch_size": 1024,
+    "flash_attn": true,
+    "split_mode": "tensor",
+    "tensor_split": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "parallel": 2,
+    "kv_unified": true,
+    "cont_batching": true,
+    "prefix_cache": true,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "port": 60107,
+    "role": "monolithic",
+    "draft_model": null,
+    "extra_args": [],
+    "env": {},
+    "config_id": "llama.cpp-g0123-tensor-b4096-ub1024-fa-np2-monolithic-afdee56d"
+  },
+  "status": "failed",
+  "reason": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:60107/v1/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+  "timestamp": "2026-10-01T14:27:38-0700",
+  "run_id": "da991e07907d",
+  "workload": {
+    "kind": "mixed",
+    "concurrency": 2,
+    "classes": [
+      {
+        "name": "small",
+        "prompt_tokens": 2048,
+        "decode_tokens": 256,
+        "weight": 50.0
+      },
+      {
+        "name": "medium",
+        "prompt_tokens": 8192,
+        "decode_tokens": 512,
+        "weight": 30.0
+      },
+      {
+        "name": "large",
+        "prompt_tokens": 32768,
+        "decode_tokens": 1024,
+        "weight": 15.0
+      },
+      {
+        "name": "very_large",
+        "prompt_tokens": 65536,
+        "decode_tokens": 1,
+        "weight": 5.0
+      }
+    ],
+    "dropped_classes": [],
+    "request_rate": null,
+    "ctx_budget_tokens": 262144,
+    "kv_unified": true,
+    "expected_concurrent_tokens": 24217.7
+  },
+  "prompt_tokens": null,
+  "generation_tokens": null,
+  "concurrency": 2,
+  "repetitions": null,
+  "ttft_ms": null,
+  "ttft_p50_ms": 56619.56852604635,
+  "ttft_p95_ms": 100745.89737837669,
+  "ttft_p99_ms": 108205.46111726668,
+  "prompt_tokens_per_second": null,
+  "decode_tokens_per_second": null,
+  "itl_p50_ms": 30.694209970533848,
+  "itl_p95_ms": 34.22549241222441,
+  "itl_p99_ms": 5209.2377704498285,
+  "e2e_latency_p50_ms": 134108.79880504217,
+  "e2e_latency_p95_ms": 410806.3247306621,
+  "e2e_latency_p99_ms": 458525.32561012305,
+  "aggregate_output_tokens_per_second": null,
+  "aggregate_input_tokens_per_second": null,
+  "requests_per_second": null,
+  "gpu_utilization": [
+    91.4574780058651,
+    92.5366568914956,
+    92.17399804496578,
+    91.87781036168133
+  ],
+  "vram_gb": [
+    9.738037109375,
+    9.738037109375,
+    9.738037109375,
+    9.7493896484375
+  ],
+  "power_w": [
+    195.78202834799612,
+    222.528926686217,
+    178.0017605083089,
+    174.59581427174976
+  ],
+  "stats": {
+    "ttft_ms": {
+      "mean": 52527.94236699119,
+      "median": 56619.56852604635,
+      "p50": 56619.56852604635,
+      "p95": 100745.89737837669,
+      "p99": 108205.46111726668,
+      "stdev": 38989.2847604935,
+      "min": 15389.560346025974,
+      "max": 110070.35205198918,
+      "n": 5
+    },
+    "e2e_ms": {
+      "mean": 176784.93140653882,
+      "median": 134108.79880504217,
+      "p50": 134108.79880504217,
+      "p95": 410806.3247306621,
+      "p99": 458525.32561012305,
+      "stdev": 144112.01288478627,
+      "min": 23304.68193104025,
+      "max": 470455.07582998835,
+      "n": 8
+    },
+    "itl_ms": {
+      "mean": 145.64463125798912,
+      "median": 30.694209970533848,
+      "p50": 30.694209970533848,
+      "p95": 34.22549241222441,
+      "p99": 5209.2377704498285,
+      "stdev": 774.254817018435,
+      "min": 20.63192892819643,
+      "max": 7099.239564035088,
+      "n": 2043
+    }
+  },
+  "samples": {},
+  "extra": {
+    "n_errors": 1,
+    "error_rate": 0.125,
+    "error_samples": [
+      "Server error '500 Internal Server Error' for url 'http://127.0.0.1:60107/v1/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    ],
+    "gpu_telemetry": {
+      "gpu_utilization": [
+        91.4574780058651,
+        92.5366568914956,
+        92.17399804496578,
+        91.87781036168133
+      ],
+      "vram_gb": [
+        9.738037109375,
+        9.738037109375,
+        9.738037109375,
+        9.7493896484375
+      ],
+      "power_w": [
+        195.78202834799612,
+        222.528926686217,
+        178.0017605083089,
+        174.59581427174976
+      ],
+      "per_gpu": {
+        "0": {
+          "gpu_utilization_mean": 91.4574780058651,
+          "vram_gb_peak": 9.738037109375,
+          "power_w_mean": 195.78202834799612
+        },
+        "1": {
+          "gpu_utilization_mean": 92.5366568914956,
+          "vram_gb_peak": 9.738037109375,
+          "power_w_mean": 222.528926686217
+        },
+        "2": {
+          "gpu_utilization_mean": 92.17399804496578,
+          "vram_gb_peak": 9.738037109375,
+          "power_w_mean": 178.0017605083089
+        },
+        "3": {
+          "gpu_utilization_mean": 91.87781036168133,
+          "vram_gb_peak": 9.7493896484375,
+          "power_w_mean": 174.59581427174976
+        }
+      }
+    },
+    "per_class": {
+      "small": {
+        "requests": 3,
+        "ttft_ms": {
+          "mean": 16250.856286496855,
+          "median": 16250.856286496855,
+          "p50": 16250.856286496855,
+          "p95": 17026.02263292065,
+          "p99": 17094.92630815832,
+          "stdev": 1218.0564002308108,
+          "min": 15389.560346025974,
+          "max": 17112.152226967737,
+          "n": 2
+        },
+        "e2e_ms": {
+          "mean": 137084.47566605173,
+          "median": 87918.67237805855,
+          "p50": 87918.67237805855,
+          "p95": 278818.9326579566,
+          "p99": 295787.84468283644,
+          "stdev": 144765.99266491912,
+          "min": 23304.68193104025,
+          "max": 300030.0726890564,
+          "n": 3
+        }
+      },
+      "medium": {
+        "requests": 4,
+        "ttft_ms": {
+          "mean": 76712.66642065409,
+          "median": 63448.078683926724,
+          "p50": 63448.078683926724,
+          "p95": 105408.12471518292,
+          "p99": 109137.90658462793,
+          "stdev": 29089.663641116644,
+          "min": 56619.56852604635,
+          "max": 110070.35205198918,
+          "n": 3
+        },
+        "e2e_ms": {
+          "mean": 133142.73710604175,
+          "median": 134108.79880504217,
+          "p50": 134108.79880504217,
+          "p95": 175061.42146656057,
+          "p99": 179621.50944611753,
+          "stdev": 40308.9062212833,
+          "min": 83591.81937307585,
+          "max": 180761.5314410068,
+          "n": 4
+        }
+      },
+      "large": {
+        "requests": 1,
+        "ttft_ms": {
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        },
+        "e2e_ms": {
+          "mean": 470455.07582998835,
+          "median": 470455.07582998835,
+          "p50": 470455.07582998835,
+          "p95": 470455.07582998835,
+          "p99": 470455.07582998835,
+          "stdev": 0.0,
+          "min": 470455.07582998835,
+          "max": 470455.07582998835,
+          "n": 1
+        }
+      },
+      "very_large": {
+        "requests": 0,
+        "ttft_ms": {
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        },
+        "e2e_ms": {
+          "mean": null,
+          "median": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "stdev": null,
+          "min": null,
+          "max": null,
+          "n": 0
+        }
+      }
+    }
+  },
+  "provenance": {
+    "validation": "mixed-very-large"
+  },
+  "telemetry_file": null,
+  "log_files": [
+    "validation-results/mixed-very-large/logs/server-llama.cpp-60107.stdout.log",
+    "validation-results/mixed-very-large/logs/server-llama.cpp-60107.stderr.log"
+  ]
+}

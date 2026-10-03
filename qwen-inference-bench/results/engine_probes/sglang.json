@@ -1,0 +1,57 @@
+{
+  "available": true,
+  "version": "0.5.21",
+  "python": "3.11.15",
+  "python_path": "venvs/sglang/bin/python",
+  "probe": {
+    "available": true,
+    "version": "0.5.21",
+    "python": "3.11.15",
+    "python_path": "venvs/sglang/bin/python",
+    "probe": {
+      "available": true,
+      "version": "0.5.21",
+      "python": "3.11.15",
+      "python_path": "venvs/sglang/bin/python",
+      "probe": {
+        "available": true,
+        "version": "0.5.21",
+        "python": "3.11.15",
+        "python_path": "venvs/sglang/bin/python",
+        "probe": {
+          "engine": "sglang",
+          "version": "0.5.21",
+          "python": "3.11.15 at /home/algore/GIT/agorevski/TokenFurnace/qwen-inference-bench/venvs/sglang/bin/python",
+          "status": "unsupported",
+          "reason": "SGLang GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet.",
+          "evidence_log": "results/logs/probe_sglang_20261001T192307Z.log",
+          "features": {
+            "gguf_load": false,
+            "prefix_caching": true,
+            "chunked_prefill": true,
+            "disaggregated": {
+              "status": "available_unverified",
+              "reason": "CLI exposes --disaggregation-mode prefill/decode and transfer backends; not benchmarked because model load is unsupported."
+            },
+            "speculative": "supported by SGLang generally via draft/speculative options; not probed for this unsupported GGUF target.",
+            "attention_backend": "torch_native was used for the probe to avoid FlashInfer/sm_75 kernel dependence."
+          },
+          "install_log": "results/logs/probe_sglang_install.log",
+          "source_inspection": {
+            "load_format_gguf_flag_present": true,
+            "sglang_kernel_version": "0.4.7",
+            "torch_version": "2.13.0+cu130"
+          }
+        },
+        "supported": false,
+        "reason": "SGLang GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+      },
+      "supported": false,
+      "reason": "SGLang GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+    },
+    "supported": false,
+    "reason": "SGLang GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+  },
+  "supported": false,
+  "reason": "SGLang GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+}

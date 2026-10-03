@@ -1,0 +1,3 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 48399 MiB):
+  Device 0: Quadro RTX 8000, compute capability 7.5, VMM: yes, VRAM: 48399 MiB
+llama_bench: error: failed to create context with model '/home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf'

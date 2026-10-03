@@ -1,0 +1,544 @@
+generated_at: 2026-10-02T17:31:59-0700
+git_commit: e5eed451ee3ff91baca9e8e1f8d0ca012653b94f
+provenance:
+  result_run_ids:
+  - 20261002T040100Z-6bf30696
+  source_results_dir: /home/algore/GIT/agorevski/TokenFurnace/qwen-inference-bench/results
+  model_sha: b44bc46a6be89a859576ccc8a72024d80cbbdeb6c8838686d7a25054d4a4f75f
+default_profile: mixed_production
+engine: llama.cpp
+config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+architecture: 4x1gpu_replicas
+gpus: &id001
+- 0
+- 1
+- 2
+- 3
+engine_processes: &id003
+- name: mixed-0
+  engine: llama.cpp
+  gpus:
+  - 0
+  port: 18081
+  health_path: /health
+  startup_timeout_s: 900
+  parallel: 8
+  command:
+  - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+  - -m
+  - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+  - --host
+  - 127.0.0.1
+  - --port
+  - '18081'
+  - -c
+  - '262144'
+  - -b
+  - '2048'
+  - -ub
+  - '2048'
+  - -ngl
+  - '999'
+  - -fa
+  - 'on'
+  - --split-mode
+  - layer
+  - --parallel
+  - '8'
+  - -ctk
+  - f16
+  - -ctv
+  - f16
+  - -cb
+  - --kv-unified
+  - --metrics
+  - --slots
+  - --no-webui
+  env: {}
+- name: mixed-1
+  engine: llama.cpp
+  gpus:
+  - 1
+  port: 18082
+  health_path: /health
+  startup_timeout_s: 900
+  parallel: 8
+  command:
+  - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+  - -m
+  - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+  - --host
+  - 127.0.0.1
+  - --port
+  - '18082'
+  - -c
+  - '262144'
+  - -b
+  - '2048'
+  - -ub
+  - '2048'
+  - -ngl
+  - '999'
+  - -fa
+  - 'on'
+  - --split-mode
+  - layer
+  - --parallel
+  - '8'
+  - -ctk
+  - f16
+  - -ctv
+  - f16
+  - -cb
+  - --kv-unified
+  - --metrics
+  - --slots
+  - --no-webui
+  env: {}
+- name: mixed-2
+  engine: llama.cpp
+  gpus:
+  - 2
+  port: 18083
+  health_path: /health
+  startup_timeout_s: 900
+  parallel: 8
+  command:
+  - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+  - -m
+  - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+  - --host
+  - 127.0.0.1
+  - --port
+  - '18083'
+  - -c
+  - '262144'
+  - -b
+  - '2048'
+  - -ub
+  - '2048'
+  - -ngl
+  - '999'
+  - -fa
+  - 'on'
+  - --split-mode
+  - layer
+  - --parallel
+  - '8'
+  - -ctk
+  - f16
+  - -ctv
+  - f16
+  - -cb
+  - --kv-unified
+  - --metrics
+  - --slots
+  - --no-webui
+  env: {}
+- name: mixed-3
+  engine: llama.cpp
+  gpus:
+  - 3
+  port: 18084
+  health_path: /health
+  startup_timeout_s: 900
+  parallel: 8
+  command:
+  - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+  - -m
+  - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+  - --host
+  - 127.0.0.1
+  - --port
+  - '18084'
+  - -c
+  - '262144'
+  - -b
+  - '2048'
+  - -ub
+  - '2048'
+  - -ngl
+  - '999'
+  - -fa
+  - 'on'
+  - --split-mode
+  - layer
+  - --parallel
+  - '8'
+  - -ctk
+  - f16
+  - -ctv
+  - f16
+  - -cb
+  - --kv-unified
+  - --metrics
+  - --slots
+  - --no-webui
+  env: {}
+router: &id004
+  port: 18080
+  monolithic_urls:
+  - http://127.0.0.1:18081
+  - http://127.0.0.1:18082
+  - http://127.0.0.1:18083
+  - http://127.0.0.1:18084
+  slots_per_upstream: 8
+  thresholds: &id005
+    large_prompt_tokens: 16384
+    decode_load_threshold: 4
+    prefix_cache_min_tokens: 2048
+    very_large_prompt_tokens: 65536
+    max_decode_queue: 16
+  latency_logging: true
+profiles:
+  mixed_production:
+    description: 'Measured mixed-workload winner: 4x1gpu_replicas on GPUs [0, 1, 2, 3]'
+    source:
+      benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus: *id001
+      run_ids: &id002
+      - 20261002T040100Z-6bf30696
+      concurrency: 32
+      aggregate_output_tokens_per_second: 27.525829390138885
+      ttft_p50_ms: 34654.17705250002
+      ttft_p95_ms: 173096.04060690032
+      itl_p50_ms: 167.63902100501582
+      itl_p95_ms: 1031.1872060970927
+      itl_p99_ms: 8384.387589855323
+      e2e_latency_p95_ms: 651633.0020983993
+    measured_by_concurrency:
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      concurrency: 1
+      aggregate_output_tokens_per_second: 12.123595936800866
+      ttft_p50_ms: 14886.952471497352
+      ttft_p95_ms: 53546.869278507074
+      itl_p50_ms: 43.23158199258614
+      itl_p95_ms: 45.51971550245071
+      itl_p99_ms: 46.227511502365815
+      e2e_latency_p95_ms: 93638.90451325278
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      concurrency: 2
+      aggregate_output_tokens_per_second: 19.126255188731903
+      ttft_p50_ms: 4310.994380495686
+      ttft_p95_ms: 50118.09734050621
+      itl_p50_ms: 43.030491993704345
+      itl_p95_ms: 43.7184247035475
+      itl_p99_ms: 44.38065240829019
+      e2e_latency_p95_ms: 88868.26220049988
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      concurrency: 4
+      aggregate_output_tokens_per_second: 25.72377104693647
+      ttft_p50_ms: 4227.957311501086
+      ttft_p95_ms: 50438.40953389369
+      itl_p50_ms: 40.40497000096366
+      itl_p95_ms: 43.7801880587358
+      itl_p99_ms: 44.149830699607264
+      e2e_latency_p95_ms: 86556.9039057416
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      concurrency: 8
+      aggregate_output_tokens_per_second: 23.50114169174796
+      ttft_p50_ms: 7427.460951999819
+      ttft_p95_ms: 65248.257316496165
+      itl_p50_ms: 55.202986499352846
+      itl_p95_ms: 60.9576932467462
+      itl_p99_ms: 64.44084913047845
+      e2e_latency_p95_ms: 206311.17196000196
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      concurrency: 16
+      aggregate_output_tokens_per_second: 27.16587334149954
+      ttft_p50_ms: 14375.112305497169
+      ttft_p95_ms: 188859.5779854884
+      itl_p50_ms: 86.80816299602157
+      itl_p95_ms: 107.80927024970877
+      itl_p99_ms: 6074.3954060009855
+      e2e_latency_p95_ms: 440661.0042576422
+    - benchmark: mixed
+      architecture: 4x1gpu_replicas
+      config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+      gpus: *id001
+      run_ids: *id002
+      concurrency: 32
+      aggregate_output_tokens_per_second: 27.525829390138885
+      ttft_p50_ms: 34654.17705250002
+      ttft_p95_ms: 173096.04060690032
+      itl_p50_ms: 167.63902100501582
+      itl_p95_ms: 1031.1872060970927
+      itl_p99_ms: 8384.387589855323
+      e2e_latency_p95_ms: 651633.0020983993
+    selection:
+      rule: most category wins (agg output tok/s, p95 TTFT, p95 ITL, p95 e2e) at the two highest concurrency levels with >=2 successful layouts; tie -> throughput at highest level
+      levels:
+      - 32
+      - 16
+      wins:
+        4x1gpu_replicas [llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296]: 7
+        2x2gpu_replicas [llama.cpp-g0123-tensor-b2048-ub2048-fa-np32-monolithic-c7478169]: 1
+      categories:
+      - concurrency: 32
+        metric: aggregate_output_tokens_per_second
+        winner: 4x1gpu_replicas
+        value: 27.525829390138885
+      - concurrency: 32
+        metric: ttft_p95_ms
+        winner: 4x1gpu_replicas
+        value: 173096.04060690032
+      - concurrency: 32
+        metric: itl_p95_ms
+        winner: 4x1gpu_replicas
+        value: 1031.1872060970927
+      - concurrency: 32
+        metric: e2e_latency_p95_ms
+        winner: 4x1gpu_replicas
+        value: 651633.0020983993
+      - concurrency: 16
+        metric: aggregate_output_tokens_per_second
+        winner: 2x2gpu_replicas
+        value: 31.988787482673324
+      - concurrency: 16
+        metric: ttft_p95_ms
+        winner: 4x1gpu_replicas
+        value: 188859.5779854884
+      - concurrency: 16
+        metric: itl_p95_ms
+        winner: 4x1gpu_replicas
+        value: 107.80927024970877
+      - concurrency: 16
+        metric: e2e_latency_p95_ms
+        winner: 4x1gpu_replicas
+        value: 440661.0042576422
+      chosen:
+        architecture: 4x1gpu_replicas
+        config_id: llama.cpp-g0123-layer-b2048-ub2048-fa-np32-monolithic-2c0da296
+    engine_processes: *id003
+    router: *id004
+  interactive:
+    description: Fastest measured single-stream decode without speculation (monolithic GPUs [0, 1, 2, 3])
+    source:
+      benchmark: decode
+      architecture: monolithic
+      config_id: llama.cpp-g0123-tensor-b8192-ub2048-fa-np1-monolithic-cb1bd71d
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      prompt_tokens: 8192
+      generation_tokens: 512
+      aggregate_output_tokens_per_second: 30.814619363190197
+      decode_tokens_per_second: 48.82987098808008
+      ttft_p50_ms: 6107.568151001033
+      ttft_p95_ms: 6381.483812400984
+      itl_p50_ms: 20.019957002659794
+      itl_p95_ms: 22.790882799017705
+      itl_p99_ms: 24.908991898482785
+      e2e_latency_p95_ms: 16819.04062399917
+    engine_processes:
+    - name: interactive-0
+      engine: llama.cpp
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      port: 18091
+      health_path: /health
+      startup_timeout_s: 900
+      parallel: 1
+      command:
+      - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+      - -m
+      - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+      - --host
+      - 127.0.0.1
+      - --port
+      - '18091'
+      - -c
+      - '32768'
+      - -b
+      - '8192'
+      - -ub
+      - '2048'
+      - -ngl
+      - '999'
+      - -fa
+      - 'on'
+      - --split-mode
+      - tensor
+      - --parallel
+      - '1'
+      - -ctk
+      - f16
+      - -ctv
+      - f16
+      - -ts
+      - 1.0,1.0,1.0,1.0
+      - -cb
+      - --metrics
+      - --slots
+      - --no-webui
+      env: {}
+    router:
+      port: 18080
+      monolithic_urls:
+      - http://127.0.0.1:18091
+      slots_per_upstream: 1
+      thresholds: *id005
+      latency_logging: true
+  interactive_speculative:
+    description: 'Opt-in: fastest measured speculative decode (single stream only; not measured under concurrency; measured with -c 4096, larger contexts unmeasured). Greedy output was observed to diverge
+      from the non-speculative baseline on one prompt; validate before production.'
+    source:
+      benchmark: speculative
+      architecture: speculative
+      config_id: llama.cpp-g0123-tensor-b2048-ub3072-fa-np1-mtp-self-1bd9d473
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      prompt_tokens: 512
+      generation_tokens: 1024
+      aggregate_output_tokens_per_second: 98.28537403465607
+      decode_tokens_per_second: 98.34248704096905
+      ttft_p50_ms: 622.5413310021395
+      ttft_p95_ms: 624.531737700454
+      itl_p50_ms: 0.10206899605691433
+      itl_p95_ms: 47.05874978972133
+      itl_p99_ms: 50.96544052124956
+      e2e_latency_p95_ms: 10659.259817101702
+      mode: mtp-self
+    baseline:
+      benchmark: speculative
+      architecture: speculative
+      config_id: llama.cpp-g0123-tensor-b2048-ub3072-fa-np1-baseline-45caad7b
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      run_ids:
+      - 20261002T040100Z-6bf30696
+      prompt_tokens: 512
+      generation_tokens: 1024
+      aggregate_output_tokens_per_second: 50.149800016465015
+      decode_tokens_per_second: 50.15545758996537
+      ttft_p50_ms: 561.4816159941256
+      ttft_p95_ms: 566.2103429043782
+      itl_p50_ms: 19.106460007606074
+      itl_p95_ms: 20.76599700085353
+      itl_p99_ms: 22.528246361762314
+      e2e_latency_p95_ms: 20593.582079296175
+    engine_processes:
+    - name: spec-0
+      engine: llama.cpp
+      gpus:
+      - 0
+      - 1
+      - 2
+      - 3
+      port: 18095
+      health_path: /health
+      startup_timeout_s: 900
+      parallel: 1
+      command:
+      - /home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server
+      - -m
+      - /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf
+      - --host
+      - 127.0.0.1
+      - --port
+      - '18095'
+      - -c
+      - '4096'
+      - -b
+      - '2048'
+      - -ub
+      - '3072'
+      - -ngl
+      - '999'
+      - -fa
+      - 'on'
+      - --split-mode
+      - tensor
+      - --parallel
+      - '1'
+      - -ctk
+      - f16
+      - -ctv
+      - f16
+      - -ts
+      - 1.0,1.0,1.0,1.0
+      - -cb
+      - --no-cache-prompt
+      - --cache-ram
+      - '0'
+      - --metrics
+      - --slots
+      - --no-webui
+      - --spec-type
+      - draft-mtp
+      - --spec-draft-n-max
+      - '4'
+      - --spec-draft-n-min
+      - '1'
+      env: {}
+    router:
+      port: 18080
+      monolithic_urls:
+      - http://127.0.0.1:18095
+      slots_per_upstream: 1
+      thresholds: *id005
+      latency_logging: true
+not_selected:
+  pd_disaggregated: PD (slot save/restore) rows were slower than monolithic at every measured level; see results/report.md

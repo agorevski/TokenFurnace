@@ -1,0 +1,31 @@
+0.00.369.725 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.369.810 I srv          init: The UI is disabled
+0.00.369.810 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.369.854 W srv  llama_server: -----------------
+0.00.369.854 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.369.854 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.369.855 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.369.855 W srv  llama_server: -----------------
+0.00.371.072 I srv    load_model: loading model '/home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf'
+0.00.371.176 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.325.307 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.01.325.314 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.01.325.322 W model has unused tensor blk.64.attn_q.weight (size = 35389440 bytes) -- ignoring
+0.01.325.325 W model has unused tensor blk.64.attn_k.weight (size = 2949120 bytes) -- ignoring
+0.01.325.329 W model has unused tensor blk.64.attn_v.weight (size = 4300800 bytes) -- ignoring
+0.01.325.339 W model has unused tensor blk.64.attn_output.weight (size = 17694720 bytes) -- ignoring
+0.01.325.343 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.01.325.346 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.01.325.349 W model has unused tensor blk.64.ffn_gate.weight (size = 50135040 bytes) -- ignoring
+0.01.325.352 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.01.325.355 W model has unused tensor blk.64.ffn_up.weight (size = 50135040 bytes) -- ignoring
+0.01.325.360 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 55705600 bytes) -- ignoring
+0.01.325.363 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.01.325.367 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.01.325.376 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.05.604.240 I cmn          init: llama threadpool init, n_threads = 18
+0.06.009.823 I srv    load_model: initializing, n_slots = 32, n_ctx_slot = 262144, kv_unified = 'true'
+0.06.014.327 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.06.014.337 I srv  llama_server: model loaded
+0.06.014.339 I srv  llama_server: listening on http://127.0.0.1:39941
+0.06.314.231 I srv    operator(): operator(): cleaning up before exit...

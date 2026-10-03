@@ -13,7 +13,8 @@ record failures as well as successes.
 
 Define these before changing a profile:
 
-- Hugging Face repository and exact artifact/quantization.
+- Hugging Face repository, exact artifact/checksum, and quantization recipe
+  (format, bit width, group size, scales/zero points, and layers excluded).
 - Runtime: `llama.cpp` for GGUF, or `vllm` for a supported checkpoint.
 - Primary metric: native prefill, native decode, single-request API latency, or
   aggregate API throughput.
@@ -21,6 +22,32 @@ Define these before changing a profile:
   between the pairs crosses PCIe. Use GPU 3 for single-GPU performance runs
   and the 2-3 pair for NVLink performance runs.
 - Prompt length, output length, concurrency, context size, and cache state.
+- Whether the goal is a strict same-checkpoint comparison or independent
+  best-tuned serving expectations. Do not conflate the two.
+
+For a **direct comparison of two runtimes**, require the same quantized weight
+values, not merely the same model family, parameter count, or nominal bit
+width. Prefer one byte-identical checkpoint with recorded hashes loaded by
+both runtimes. If serialization differs, verify that conversion preserves the
+quantized tensors and dequantized values (including scales, zero points, group
+mapping, and unquantized layers); a fresh quantization is not equivalent.
+AutoRound W4A16, AWQ W4A16, and GGUF Q4_K_M are **different** quantizations
+of Qwen3.8-27B and must not be ranked as an apples-to-apples runtime
+comparison. When exact artifact parity is unavailable (for example, between
+vLLM safetensors and llama.cpp GGUF), stop the comparative benchmark and ask
+whether to omit that runtime or publish separately labeled, non-comparable
+serving expectations. Never calculate cross-artifact speedups or declare a
+cross-artifact winner.
+
+If the user accepts a **similar-quantization** comparison instead, run the
+closest supported artifacts (for example, Q4_K_M GGUF and W4A16 INT4
+safetensors) without requiring byte-identical weights. Record each artifact's
+quantization recipe and hash, and state which properties match and differ:
+nominal bit width alone does not imply similar quantized values, group sizes,
+unquantized layers, or kernels. Keep the workload and hardware controlled, but
+label the results as independently tuned configurations rather than a
+same-weight runtime benchmark; report each measured rate without attributing
+cross-artifact differences to the runtime or computing a speedup.
 
 Read the host constraints and a comparable target:
 
@@ -167,6 +194,18 @@ Create separate profiles for each controlled comparison. Change one dimension
 at a time and encode it in the profile name; do not edit one profile between
 runs and lose the tested configuration.
 
+Choose a working, optimized configuration **for the exact quantization on
+each runtime and GPU architecture**: verify its weight loader and quantized
+matmul kernel, attention backend, precision, batching, cache, and
+speculative-decoding compatibility with a real load-and-generate test.
+Record the kernel actually selected and the measurements that justify tuning
+choices. Do not force identical implementation flags across distinct
+runtimes when they have different meanings or impair a quantization-specific
+fast path. If optimal internal batch/microbatch or cache settings violate the
+shared baseline below, label those runs independently tuned rather than a
+strict comparison; retain a separate controlled profile if a matched
+comparison is also feasible.
+
 Before running, source the selected baseline and compare its values with every
 profile's resolved settings. Use these cross-runtime mappings:
 
@@ -185,7 +224,9 @@ apples-to-apples comparison. Do not silently replace an unsupported setting
 with a runtime default.
 
 Print and retain a resolved comparison manifest before launching a run. It must
-include the baseline file and checksum, model artifact and quantization,
+include the baseline file and checksum, model artifact hashes and verified
+quantization recipe or conversion equivalence, selected quantized kernels,
+the reason each runtime's settings suit that quantization,
 runtime/profile, context, batch, microbatch, native prompt/output lengths,
 API prompt path and checksum, API prompt/output lengths, concurrency, request
 count, repetitions, cache state, and temperature. Stop if any workload value

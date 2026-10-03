@@ -1,0 +1,21 @@
+[project]
+name = "qwen-inference-bench"
+version = "0.1.0"
+description = "Qwen3 multi-GPU inference benchmark framework"
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml",
+  "nvidia-ml-py",
+  "httpx",
+  "psutil",
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

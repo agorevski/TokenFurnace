@@ -1,0 +1,6 @@
+model:
+  name: "Qwen3.8-27B-Q4_K_M"
+  path: "${QIB_HOME_ROOT:-/home/algore}/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf"
+  quant: "Q4_K_M"
+  size: 17106773984
+  family: "qwen35"

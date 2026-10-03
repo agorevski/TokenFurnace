@@ -1,0 +1,33 @@
+{
+  "available": true,
+  "version": "version: 0.3.0-dev (build 359, commit 035e227)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "git_commit": "035e22731a7fd70b9854b3a2d64ec68e9b1a45d3",
+  "cmake_flags": {
+    "CMAKE_CUDA_ARCHITECTURES": "75",
+    "GGML_CUDA": "ON",
+    "GGML_CUDA_COMPRESSION_MODE": "size",
+    "GGML_CUDA_FA": "ON",
+    "GGML_CUDA_FA_ALL_QUANTS": "OFF",
+    "GGML_CUDA_FORCE_CUBLAS": "OFF",
+    "GGML_CUDA_FORCE_MMQ": "OFF",
+    "GGML_CUDA_GRAPHS": "ON",
+    "GGML_CUDA_NCCL": "ON",
+    "GGML_CUDA_NO_PEER_COPY": "OFF",
+    "GGML_CUDA_NO_VMM": "OFF",
+    "GGML_CUDA_PEER_MAX_BATCH_SIZE": "2048",
+    "NCCL_INCLUDE_DIR": "/home/algore/miniconda3/lib/python3.13/site-packages/nvidia/nccl/include",
+    "NCCL_LIBRARY": "/home/algore/miniconda3/lib/python3.13/site-packages/nvidia/nccl/lib/libnccl.so.2",
+    "GGML_CUDA_COMPRESSION_MODE-STRINGS": "none;speed;balance;size",
+    "NCCL_INCLUDE_DIR-ADVANCED": "1",
+    "NCCL_LIBRARY-ADVANCED": "1"
+  },
+  "split_modes": [
+    "none",
+    "layer",
+    "row",
+    "tensor"
+  ],
+  "server_bin": "/home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-server",
+  "bench_bin": "/home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-bench",
+  "cli_bin": "/home/algore/llama.cpp-dspark-current/build-peer2048/bin/llama-cli"
+}

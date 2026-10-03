@@ -1,0 +1,69 @@
+{
+  "available": true,
+  "version": "0.21.0",
+  "python": "3.13.9",
+  "python_path": "/home/algore/vllm_env/bin/python",
+  "probe": {
+    "available": true,
+    "version": "0.21.0",
+    "python": "3.13.9",
+    "python_path": "/home/algore/vllm_env/bin/python",
+    "probe": {
+      "available": true,
+      "version": "0.21.0",
+      "python": "3.13.9",
+      "python_path": "/home/algore/vllm_env/bin/python",
+      "probe": {
+        "available": true,
+        "version": "0.21.0",
+        "python": "3.13.9",
+        "python_path": "/home/algore/vllm_env/bin/python",
+        "probe": {
+          "engine": "vllm",
+          "version": "0.21.0 (also tried 0.17.1)",
+          "python": "3.13.9 at /home/algore/vllm_env/bin/python; 3.11.15 at /home/algore/miniconda3/envs/vllm/bin/python",
+          "status": "unsupported",
+          "reason": "vLLM GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet.",
+          "evidence_log": "results/logs/probe_vllm_021_20261001T191755Z.log",
+          "attempts": [
+            {
+              "version": "0.21.0",
+              "python": "/home/algore/vllm_env/bin/python",
+              "evidence_log": "results/logs/probe_vllm_021_20261001T191755Z.log",
+              "returncode": 1
+            },
+            {
+              "version": "0.17.1",
+              "python": "/home/algore/miniconda3/envs/vllm/bin/python",
+              "evidence_log": "results/logs/probe_vllm_017_20261001T191826Z.log",
+              "returncode": 1
+            }
+          ],
+          "features": {
+            "gguf_load": false,
+            "prefix_caching": true,
+            "chunked_prefill": true,
+            "disaggregated": {
+              "status": "partial",
+              "reason": "vLLM 0.21 installation contains P2pNcclConnector and LMCache connector modules but no NixlConnector module; not benchmarked because model load is unsupported."
+            },
+            "speculative": "available in vLLM generally via speculative/draft-model flags; not probed for this unsupported GGUF target."
+          },
+          "source_inspection": {
+            "gguf_python_package_present": true,
+            "gguf_arch_mapping_contains_qwen35": true,
+            "loader_error": "GGUF model with architecture qwen35 is not supported yet."
+          }
+        },
+        "supported": false,
+        "reason": "vLLM GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+      },
+      "supported": false,
+      "reason": "vLLM GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+    },
+    "supported": false,
+    "reason": "vLLM GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+  },
+  "supported": false,
+  "reason": "vLLM GGUF loader rejects the target GGUF architecture qwen35: ValueError: GGUF model with architecture qwen35 is not supported yet."
+}

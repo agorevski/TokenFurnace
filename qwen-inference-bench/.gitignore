@@ -1,0 +1,23 @@
+.venv/
+venvs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+results/logs/
+results/telemetry/
+results/run/
+tests/.artifacts/
+.pytest-scratch/
+
+# Bulky benchmark artifacts stay local (see results/README.md).
+results/raw/
+results/aggregated/summary.json
+results/pd_slots/
+results/cache/
+results/dev/
+results/runs/
+results/validation/
+results/archive_*/
+results/*.log
+results/*.out
+validation-results/stage3-single/

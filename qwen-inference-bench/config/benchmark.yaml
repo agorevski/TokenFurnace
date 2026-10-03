@@ -1,0 +1,56 @@
+paths:
+  home_root: "${QIB_HOME_ROOT:-/home/algore}"
+  results_dir: "results"
+bench:
+  repetitions: 5
+  long_prompt_repetitions: 3
+  warmup: 1
+  prefill_lengths: [128, 512, 1024, 4096, 8192, 16384, 32768, 65536, 131072]
+  decode_lengths: [128, 512, 1024, 2048]
+  mixed_workload_classes:
+    small: {prompt_tokens: 2048, decode_tokens: 256}
+    medium: {prompt_tokens: 8192, decode_tokens: 512}
+    large: {prompt_tokens: 32768, decode_tokens: 1024}
+    very_large: {prompt_tokens: 65536, decode_tokens: 2048}
+  concurrency_levels: [1, 2, 4, 8, 16, 32]
+  mixed_requests_per_slot: 2
+  mixed_min_requests: 6
+  timeouts:
+    startup_s: 900
+    request_s: 600
+    mixed_s: 3600
+  default_ctx: 32768
+  max_ctx: 131072
+  # Total --kv-unified pool per GPU for concurrency stages (validated: 1 GPU 37.6 GB, 4 GPU x 1M ctx 24 GB/GPU).
+  kv_unified_ctx_per_gpu: 262144
+  quick:
+    repetitions: 3
+    gpus: [[3], [2, 3], [0, 1, 2, 3]]
+    prompt_tokens: 8192
+    output_tokens: 512
+  prefix:
+    shared_prefix_tokens: 16384
+    questions: 8
+  disaggregation:
+    A: {name: mono, gpus: [0, 1, 2, 3]}
+    B: {prefill: [0, 1], decode: [2, 3]}
+    C: {prefill: [0], decode: [1, 2, 3]}
+  router_thresholds:
+    large_prompt_tokens: 16384
+    decode_load_threshold: 4
+    prefix_cache_min_tokens: 2048
+    very_large_prompt_tokens: 65536
+    max_decode_queue: 16
+engines:
+  llama_cpp:
+    llama_dir: "${QIB_HOME_ROOT:-/home/algore}/llama.cpp-dspark-current"
+    build_dir: "${QIB_HOME_ROOT:-/home/algore}/llama.cpp-dspark-current/build-peer2048"
+    server_binary: "${QIB_HOME_ROOT:-/home/algore}/llama.cpp-dspark-current/build-peer2048/bin/llama-server"
+    cli_binary: "${QIB_HOME_ROOT:-/home/algore}/llama.cpp-dspark-current/build-peer2048/bin/llama-cli"
+    bench_binary: "${QIB_HOME_ROOT:-/home/algore}/llama.cpp-dspark-current/build-peer2048/bin/llama-bench"
+  vllm:
+    python_candidates:
+      - "${QIB_HOME_ROOT:-/home/algore}/miniconda3/envs/vllm/bin/python"
+      - "${QIB_HOME_ROOT:-/home/algore}/miniconda3/bin/python"
+  sglang:
+    python: "venvs/sglang/bin/python"

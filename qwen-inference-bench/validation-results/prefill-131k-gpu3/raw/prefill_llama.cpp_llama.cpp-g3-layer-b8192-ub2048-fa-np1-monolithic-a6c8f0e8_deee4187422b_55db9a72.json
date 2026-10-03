@@ -1,0 +1,176 @@
+{
+  "benchmark": "prefill",
+  "engine": "llama.cpp",
+  "model": "Qwen3.8-27B-Q4_K_M",
+  "gpus": [
+    3
+  ],
+  "architecture": "monolithic",
+  "config_id": "llama.cpp-g3-layer-b8192-ub2048-fa-np1-monolithic-a6c8f0e8",
+  "config": {
+    "engine": "llama.cpp",
+    "gpus": [
+      3
+    ],
+    "ctx_size": 132096,
+    "batch_size": 8192,
+    "ubatch_size": 2048,
+    "flash_attn": true,
+    "split_mode": "layer",
+    "tensor_split": null,
+    "parallel": 1,
+    "kv_unified": false,
+    "cont_batching": true,
+    "prefix_cache": true,
+    "cache_type_k": "f16",
+    "cache_type_v": "f16",
+    "port": 37601,
+    "role": "monolithic",
+    "draft_model": null,
+    "extra_args": [],
+    "env": {},
+    "config_id": "llama.cpp-g3-layer-b8192-ub2048-fa-np1-monolithic-a6c8f0e8"
+  },
+  "status": "success",
+  "reason": null,
+  "timestamp": "2026-10-01T14:26:33-0700",
+  "run_id": "deee4187422b",
+  "workload": {
+    "prompt_tokens": 131072,
+    "max_tokens": 1,
+    "cache_prompt": false,
+    "warmup_prompt_tokens": 512,
+    "warmup_note": "long prompt runs use a short warmup to avoid timing an extra 32K+ prefill"
+  },
+  "prompt_tokens": 131072,
+  "generation_tokens": 1,
+  "concurrency": null,
+  "repetitions": 1,
+  "ttft_ms": 383194.59979899693,
+  "ttft_p50_ms": 383194.59979899693,
+  "ttft_p95_ms": 383194.59979899693,
+  "ttft_p99_ms": 383194.59979899693,
+  "prompt_tokens_per_second": 342.05074932880905,
+  "decode_tokens_per_second": null,
+  "itl_p50_ms": null,
+  "itl_p95_ms": null,
+  "itl_p99_ms": null,
+  "e2e_latency_p50_ms": 383198.16512498073,
+  "e2e_latency_p95_ms": 383198.16512498073,
+  "e2e_latency_p99_ms": 383198.16512498073,
+  "aggregate_output_tokens_per_second": null,
+  "aggregate_input_tokens_per_second": 342.0207357749497,
+  "requests_per_second": 0.0026094111310955024,
+  "gpu_utilization": [
+    99.73247496423463
+  ],
+  "vram_gb": [
+    25.1771240234375
+  ],
+  "power_w": [
+    196.0354034334764
+  ],
+  "stats": {
+    "ttft_ms": {
+      "mean": 383194.59979899693,
+      "median": 383194.59979899693,
+      "p50": 383194.59979899693,
+      "p95": 383194.59979899693,
+      "p99": 383194.59979899693,
+      "stdev": 0.0,
+      "min": 383194.59979899693,
+      "max": 383194.59979899693,
+      "n": 1
+    },
+    "e2e_ms": {
+      "mean": 383198.16512498073,
+      "median": 383198.16512498073,
+      "p50": 383198.16512498073,
+      "p95": 383198.16512498073,
+      "p99": 383198.16512498073,
+      "stdev": 0.0,
+      "min": 383198.16512498073,
+      "max": 383198.16512498073,
+      "n": 1
+    },
+    "prompt_tokens_per_second": {
+      "mean": 342.05074932880905,
+      "median": 342.05074932880905,
+      "p50": 342.05074932880905,
+      "p95": 342.05074932880905,
+      "p99": 342.05074932880905,
+      "stdev": 0.0,
+      "min": 342.05074932880905,
+      "max": 342.05074932880905,
+      "n": 1
+    },
+    "server_prompt_per_second": {
+      "mean": 342.439393848309,
+      "median": 342.439393848309,
+      "p50": 342.439393848309,
+      "p95": 342.439393848309,
+      "p99": 342.439393848309,
+      "stdev": 0.0,
+      "min": 342.439393848309,
+      "max": 342.439393848309,
+      "n": 1
+    }
+  },
+  "samples": {
+    "requests": [
+      {
+        "ttft_ms": 383194.59979899693,
+        "itl_ms": [],
+        "e2e_ms": 383198.16512498073,
+        "prompt_tokens": 131072,
+        "completion_tokens": 1,
+        "finish_reason": "length",
+        "server_timings": {
+          "cache_n": 0,
+          "prompt_n": 131072,
+          "prompt_ms": 382759.701,
+          "prompt_per_token_ms": 2.920224769592285,
+          "prompt_per_second": 342.439393848309,
+          "predicted_n": 1,
+          "predicted_ms": 0.001,
+          "predicted_per_token_ms": 0.0,
+          "predicted_per_second": 0.0
+        },
+        "error": null,
+        "start_ts": 1790889610.662107,
+        "end_ts": 1790889993.8602722,
+        "chunk_count": 1,
+        "content_chars": 1,
+        "tag": "rep0"
+      }
+    ]
+  },
+  "extra": {
+    "cpu_percent": 4.2,
+    "telemetry": {
+      "gpu_utilization": [
+        99.73247496423463
+      ],
+      "vram_gb": [
+        25.1771240234375
+      ],
+      "power_w": [
+        196.0354034334764
+      ],
+      "per_gpu": {
+        "3": {
+          "gpu_utilization_mean": 99.73247496423463,
+          "vram_gb_peak": 25.1771240234375,
+          "power_w_mean": 196.0354034334764
+        }
+      }
+    },
+    "n_errors": 0,
+    "error_samples": []
+  },
+  "provenance": {
+    "validation": "prefill-131k-gpu3"
+  },
+  "telemetry_file": "validation-results/prefill-131k-gpu3/telemetry/prefill-131072-1790889610.jsonl",
+  "log_files": []
+}

@@ -1,0 +1,8 @@
+Qwen inference benchmark system discovery
+
+OS: Linux-6.8.0-139-generic-x86_64-with-glibc2.39 kernel 6.8.0-139-generic
+Python: /home/algore/GIT/agorevski/TokenFurnace/qwen-inference-bench/.venv/bin/python 3.12.3
+Model: /home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf exists=True size=17106773984 quant=Q4_K_M
+llama.cpp: /home/algore/llama.cpp-dspark-current commit=035e22731a7f server=True
+vLLM: /home/algore/miniconda3/envs/vllm/bin/python available=True version=0.17.1 torch=2.10.0+cu128 cuda=12.8; /home/algore/miniconda3/bin/python available=True version=0.21.0 torch=2.11.0+cu130 cuda=13.0
+SGLang: {'python': '/home/algore/GIT/agorevski/TokenFurnace/qwen-inference-bench/venvs/sglang/bin/python', 'python_version': '3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]', 'error': 'ModuleNotFoundError("No module named \'sglang\'")', 'torch_error': 'ModuleNotFoundError("No module named \'torch\'")', 'available': False, 'returncode': 0, 'stderr': ''}

@@ -1,0 +1,351 @@
+0.00.629.740 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.629.816 I srv          init: The UI is disabled
+0.00.629.817 I srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.629.857 W srv  llama_server: -----------------
+0.00.629.857 W srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+0.00.629.857 W srv  llama_server: this can be a security risk (cross-origin attacks)
+0.00.629.857 W srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+0.00.629.857 W srv  llama_server: -----------------
+0.00.631.213 I srv    load_model: loading model '/home/algore/models/qwen3.8-27b-gguf/Qwen3.8-27B-Q4_K_M.gguf'
+0.00.631.472 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.689.192 W model has unused tensor blk.64.attn_norm.weight (size = 20480 bytes) -- ignoring
+0.01.689.198 W model has unused tensor blk.64.post_attention_norm.weight (size = 20480 bytes) -- ignoring
+0.01.689.207 W model has unused tensor blk.64.attn_q.weight (size = 35389440 bytes) -- ignoring
+0.01.689.210 W model has unused tensor blk.64.attn_k.weight (size = 2949120 bytes) -- ignoring
+0.01.689.213 W model has unused tensor blk.64.attn_v.weight (size = 4300800 bytes) -- ignoring
+0.01.689.224 W model has unused tensor blk.64.attn_output.weight (size = 17694720 bytes) -- ignoring
+0.01.689.227 W model has unused tensor blk.64.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.01.689.230 W model has unused tensor blk.64.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.01.689.233 W model has unused tensor blk.64.ffn_gate.weight (size = 50135040 bytes) -- ignoring
+0.01.689.236 W model has unused tensor blk.64.ffn_down.weight (size = 73113600 bytes) -- ignoring
+0.01.689.239 W model has unused tensor blk.64.ffn_up.weight (size = 50135040 bytes) -- ignoring
+0.01.689.244 W model has unused tensor blk.64.nextn.eh_proj.weight (size = 55705600 bytes) -- ignoring
+0.01.689.247 W model has unused tensor blk.64.nextn.enorm.weight (size = 20480 bytes) -- ignoring
+0.01.689.251 W model has unused tensor blk.64.nextn.hnorm.weight (size = 20480 bytes) -- ignoring
+0.01.689.260 W model has unused tensor blk.64.nextn.shared_head_norm.weight (size = 20480 bytes) -- ignoring
+0.06.017.930 I cmn          init: llama threadpool init, n_threads = 18
+0.06.470.228 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 262144, kv_unified = 'true'
+0.06.474.950 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.06.474.960 I srv  llama_server: model loaded
+0.06.474.962 I srv  llama_server: listening on http://127.0.0.1:60107
+0.07.605.537 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = -1
+0.07.605.723 I slot launch_slot_: id  1 | task 0 | processing task, is_child = 0
+0.09.776.404 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.09.776.507 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+0.15.086.775 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =   8192, progress = 0.15, t =   5.31 s / 1542.68 tokens per second
+0.17.988.150 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  12288, progress = 0.23, t =   8.21 s / 1496.42 tokens per second
+0.21.033.953 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  16384, progress = 0.31, t =  11.26 s / 1455.40 tokens per second
+0.24.212.229 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  20480, progress = 0.39, t =  14.44 s / 1418.70 tokens per second
+0.27.509.601 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  24576, progress = 0.46, t =  17.73 s / 1385.88 tokens per second
+0.30.953.557 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  28672, progress = 0.54, t =  21.18 s / 1353.92 tokens per second
+0.34.501.117 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  32768, progress = 0.62, t =  24.72 s / 1325.32 tokens per second
+0.38.185.132 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  36864, progress = 0.69, t =  28.41 s / 1297.64 tokens per second
+0.41.992.002 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  40960, progress = 0.77, t =  32.22 s / 1271.44 tokens per second
+0.45.931.638 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  45056, progress = 0.85, t =  36.16 s / 1246.19 tokens per second
+0.49.999.314 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  49152, progress = 0.92, t =  40.22 s / 1221.99 tokens per second
+0.54.885.368 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  52142, progress = 0.98, t =  45.11 s / 1155.92 tokens per second
+0.55.237.729 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =   5202, progress = 0.10, t =  47.28 s / 110.03 tokens per second
+0.59.184.186 I slot print_timing: id  0 | task 2 | prompt processing, n_tokens =  53166, progress = 1.00, t =  49.41 s / 1076.07 tokens per second
+0.59.635.554 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =   8274, progress = 0.16, t =  51.58 s / 160.42 tokens per second
+1.04.187.989 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  12366, progress = 0.23, t =  56.58 s / 218.56 tokens per second
+1.08.840.851 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  16461, progress = 0.31, t =  61.23 s / 268.82 tokens per second
+1.13.643.079 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  20556, progress = 0.39, t =  66.04 s / 311.28 tokens per second
+1.18.596.275 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  24651, progress = 0.46, t =  70.99 s / 347.25 tokens per second
+1.23.627.378 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  28746, progress = 0.54, t =  76.02 s / 378.13 tokens per second
+1.28.783.365 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  32841, progress = 0.62, t =  81.18 s / 404.56 tokens per second
+1.34.095.705 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  36936, progress = 0.69, t =  86.49 s / 427.06 tokens per second
+1.39.653.881 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  41031, progress = 0.77, t =  92.05 s / 445.76 tokens per second
+1.45.394.294 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  45126, progress = 0.85, t =  97.79 s / 461.47 tokens per second
+1.51.279.163 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  49221, progress = 0.93, t = 103.67 s / 474.77 tokens per second
+1.55.733.139 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  52141, progress = 0.98, t = 108.13 s / 482.22 tokens per second
+1.57.436.355 I slot print_timing: id  1 | task 0 | prompt processing, n_tokens =  53165, progress = 1.00, t = 109.83 s / 484.07 tokens per second
+2.00.429.772 I slot print_timing: id  0 | task 2 | n_gen =    100, tg =   1.76 t/s, tg_3s =   1.78 t/s
+2.00.785.047 I slot print_timing: id  1 | task 0 | n_gen =    100, tg =  31.66 t/s, tg_3s =  31.98 t/s
+2.03.446.807 I slot print_timing: id  0 | task 2 | n_gen =    200, tg =   3.36 t/s, tg_3s =  33.15 t/s
+2.03.786.777 I slot print_timing: id  1 | task 0 | n_gen =    199, tg =  32.31 t/s, tg_3s =  32.98 t/s
+2.06.477.483 I slot print_timing: id  0 | task 2 | n_gen =    298, tg =   4.77 t/s, tg_3s =  32.34 t/s
+2.06.809.815 I slot print_timing: id  1 | task 0 | n_gen =    297, tg =  32.34 t/s, tg_3s =  32.42 t/s
+2.09.500.435 I slot print_timing: id  0 | task 2 | n_gen =    398, tg =   6.08 t/s, tg_3s =  33.08 t/s
+2.09.810.605 I slot print_timing: id  1 | task 0 | n_gen =    396, tg =  32.50 t/s, tg_3s =  32.99 t/s
+2.12.515.152 I slot print_timing: id  0 | task 2 | n_gen =    495, tg =   7.23 t/s, tg_3s =  32.18 t/s
+2.12.824.966 I slot print_timing: id  1 | task 0 | n_gen =    493, tg =  32.44 t/s, tg_3s =  32.18 t/s
+2.13.023.721 I slot print_timing: id  0 | task 2 | prompt eval time =   54411.45 ms / 53170 tokens (    1.02 ms per token,   977.18 tokens per second)
+2.13.023.724 I slot print_timing: id  0 | task 2 |        eval time =   68835.75 ms /   512 tokens (  134.71 ms per token,     7.42 tokens per second)
+2.13.023.725 I slot print_timing: id  0 | task 2 |       total time =  123247.20 ms / 53682 tokens
+2.13.023.726 I slot print_timing: id  0 | task 2 |    graphs reused =        495
+2.13.024.872 I slot      release: id  0 | task 2 | stop processing: n_tokens = 53681, truncated = 0
+2.13.078.955 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 582204953763
+2.15.933.200 I slot launch_slot_: id  0 | task 530 | processing task, is_child = 0
+2.19.817.205 I slot print_timing: id  1 | task 0 | n_gen =    502, tg =  22.61 t/s, tg_3s =   1.29 t/s
+2.19.817.219 I slot print_timing: id  0 | task 530 | prompt processing, n_tokens =   4095, progress = 0.32, t =   3.88 s / 1054.48 tokens per second
+2.24.373.633 I slot print_timing: id  1 | task 0 | n_gen =    503, tg =  18.79 t/s, tg_3s =   0.22 t/s
+2.24.373.647 I slot print_timing: id  0 | task 530 | prompt processing, n_tokens =   8190, progress = 0.64, t =   8.44 s / 970.40 tokens per second
+2.28.238.825 I slot print_timing: id  1 | task 0 | n_gen =    504, tg =  16.45 t/s, tg_3s =   0.26 t/s
+2.28.238.854 I slot print_timing: id  0 | task 530 | prompt processing, n_tokens =  11740, progress = 0.92, t =  12.31 s / 954.08 tokens per second
+2.29.913.356 I slot print_timing: id  0 | task 530 | prompt processing, n_tokens =  12764, progress = 1.00, t =  13.98 s / 913.05 tokens per second
+2.30.344.543 I slot print_timing: id  1 | task 0 | prompt eval time =  110051.73 ms / 53169 tokens (    2.07 ms per token,   483.13 tokens per second)
+2.30.344.549 I slot print_timing: id  1 | task 0 |        eval time =   32686.78 ms /   512 tokens (   63.97 ms per token,    15.63 tokens per second)
+2.30.344.551 I slot print_timing: id  1 | task 0 |       total time =  142738.50 ms / 53681 tokens
+2.30.344.553 I slot print_timing: id  1 | task 0 |    graphs reused =        506
+2.30.347.042 I slot      release: id  1 | task 0 | stop processing: n_tokens = 53680, truncated = 0
+2.30.405.389 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 582222275933
+2.33.435.935 I slot launch_slot_: id  1 | task 543 | processing task, is_child = 0
+2.40.208.841 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =   8190, progress = 0.15, t =   6.77 s / 1209.41 tokens per second
+2.44.312.703 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  12285, progress = 0.23, t =  10.88 s / 1129.53 tokens per second
+2.48.622.957 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  16380, progress = 0.31, t =  15.19 s / 1078.59 tokens per second
+2.53.075.569 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  20475, progress = 0.38, t =  19.64 s / 1042.57 tokens per second
+2.57.665.446 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  24570, progress = 0.46, t =  24.23 s / 1014.08 tokens per second
+3.02.307.882 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  28665, progress = 0.54, t =  28.87 s / 992.85 tokens per second
+3.07.150.846 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  32760, progress = 0.62, t =  33.71 s / 971.69 tokens per second
+3.12.166.307 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  36855, progress = 0.69, t =  38.73 s / 951.59 tokens per second
+3.17.313.103 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  40950, progress = 0.77, t =  43.88 s / 933.30 tokens per second
+3.22.560.875 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  45045, progress = 0.85, t =  49.12 s / 916.96 tokens per second
+3.27.907.162 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  49140, progress = 0.92, t =  54.47 s / 902.14 tokens per second
+3.32.040.511 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  52159, progress = 0.98, t =  58.60 s / 890.03 tokens per second
+3.33.573.428 I slot print_timing: id  1 | task 543 | prompt processing, n_tokens =  53183, progress = 1.00, t =  60.14 s / 884.37 tokens per second
+3.36.155.753 I slot print_timing: id  0 | task 530 | n_gen =    100, tg =   1.50 t/s, tg_3s =   1.51 t/s
+3.36.830.675 I slot print_timing: id  1 | task 543 | n_gen =    100, tg =  32.63 t/s, tg_3s =  32.96 t/s
+3.39.156.130 I slot print_timing: id  0 | task 530 | n_gen =    198, tg =   2.85 t/s, tg_3s =  32.66 t/s
+3.39.842.156 I slot print_timing: id  1 | task 543 | n_gen =    198, tg =  32.58 t/s, tg_3s =  32.54 t/s
+3.40.942.445 I slot print_timing: id  0 | task 530 | prompt eval time =   14204.39 ms / 12768 tokens (    1.11 ms per token,   898.88 tokens per second)
+3.40.942.447 I slot print_timing: id  0 | task 530 |        eval time =   70804.84 ms /   256 tokens (  277.67 ms per token,     3.60 tokens per second)
+3.40.942.448 I slot print_timing: id  0 | task 530 |       total time =   85009.23 ms / 13024 tokens
+3.40.942.449 I slot print_timing: id  0 | task 530 |    graphs reused =        738
+3.40.942.723 I slot      release: id  0 | task 530 | stop processing: n_tokens = 13023, truncated = 0
+3.40.994.937 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 582292871614
+3.40.995.736 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 3804.965 MiB)
+3.42.174.897 I slot launch_slot_: id  0 | task 793 | processing task, is_child = 0
+3.46.277.760 I slot print_timing: id  1 | task 543 | n_gen =    236, tg =  18.83 t/s, tg_3s =   5.90 t/s
+3.46.277.772 I slot print_timing: id  0 | task 793 | prompt processing, n_tokens =   4095, progress = 0.32, t =   4.10 s / 998.24 tokens per second
+3.50.723.917 I slot print_timing: id  1 | task 543 | n_gen =    237, tg =  13.94 t/s, tg_3s =   0.22 t/s
+3.50.723.931 I slot print_timing: id  0 | task 793 | prompt processing, n_tokens =   8190, progress = 0.64, t =   8.55 s / 958.07 tokens per second
+3.54.570.212 I slot print_timing: id  1 | task 543 | n_gen =    238, tg =  11.41 t/s, tg_3s =   0.26 t/s
+3.54.570.226 I slot print_timing: id  0 | task 793 | prompt processing, n_tokens =  11740, progress = 0.92, t =  12.39 s / 947.18 tokens per second
+3.56.109.139 I slot print_timing: id  0 | task 793 | prompt processing, n_tokens =  12764, progress = 1.00, t =  13.93 s / 916.11 tokens per second
+3.57.585.673 I slot print_timing: id  1 | task 543 | n_gen =    281, tg =  11.77 t/s, tg_3s =  14.26 t/s
+3.59.374.039 I slot print_timing: id  0 | task 793 | n_gen =    100, tg =  32.56 t/s, tg_3s =  32.89 t/s
+4.00.614.809 I slot print_timing: id  1 | task 543 | n_gen =    379, tg =  14.09 t/s, tg_3s =  32.35 t/s
+4.02.391.355 I slot print_timing: id  0 | task 793 | n_gen =    196, tg =  32.19 t/s, tg_3s =  31.82 t/s
+4.03.628.056 I slot print_timing: id  1 | task 543 | n_gen =    475, tg =  15.89 t/s, tg_3s =  31.86 t/s
+4.04.247.569 I slot print_timing: id  0 | task 793 | prompt eval time =   14158.85 ms / 12768 tokens (    1.11 ms per token,   901.77 tokens per second)
+4.04.247.572 I slot print_timing: id  0 | task 793 |        eval time =    7913.80 ms /   256 tokens (   31.03 ms per token,    32.22 tokens per second)
+4.04.247.573 I slot print_timing: id  0 | task 793 |       total time =   22072.65 ms / 13024 tokens
+4.04.247.573 I slot print_timing: id  0 | task 793 |    graphs reused =        997
+4.04.247.856 I slot      release: id  0 | task 793 | stop processing: n_tokens = 13023, truncated = 0
+4.04.370.537 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 582316176747
+4.05.397.484 I slot launch_slot_: id  0 | task 1057 | processing task, is_child = 0
+4.09.650.646 I slot print_timing: id  1 | task 543 | n_gen =    499, tg =  13.89 t/s, tg_3s =   3.98 t/s
+4.09.650.659 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   4095, progress = 0.02, t =   4.25 s / 962.95 tokens per second
+4.14.205.383 I slot print_timing: id  1 | task 543 | n_gen =    500, tg =  12.35 t/s, tg_3s =   0.22 t/s
+4.14.205.398 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =   8190, progress = 0.04, t =   8.81 s / 929.91 tokens per second
+4.18.814.921 I slot print_timing: id  1 | task 543 | n_gen =    501, tg =  11.11 t/s, tg_3s =   0.22 t/s
+4.18.814.951 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  12285, progress = 0.06, t =  13.42 s / 915.64 tokens per second
+4.24.546.144 I slot print_timing: id  1 | task 543 | n_gen =    502, tg =   9.87 t/s, tg_3s =   0.17 t/s
+4.24.546.158 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  16380, progress = 0.08, t =  19.15 s / 855.44 tokens per second
+4.30.500.946 I slot print_timing: id  1 | task 543 | n_gen =    503, tg =   8.85 t/s, tg_3s =   0.17 t/s
+4.30.500.959 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  20475, progress = 0.09, t =  25.10 s / 815.64 tokens per second
+4.36.701.481 I slot print_timing: id  1 | task 543 | n_gen =    504, tg =   8.00 t/s, tg_3s =   0.16 t/s
+4.36.701.494 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  24570, progress = 0.11, t =  31.30 s / 784.90 tokens per second
+4.43.058.846 I slot print_timing: id  1 | task 543 | n_gen =    505, tg =   7.28 t/s, tg_3s =   0.16 t/s
+4.43.058.859 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  28665, progress = 0.13, t =  37.66 s / 761.14 tokens per second
+4.49.650.790 I slot print_timing: id  1 | task 543 | n_gen =    506, tg =   6.66 t/s, tg_3s =   0.15 t/s
+4.49.650.802 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  32760, progress = 0.15, t =  44.25 s / 740.29 tokens per second
+4.56.319.762 I slot print_timing: id  1 | task 543 | n_gen =    507, tg =   6.13 t/s, tg_3s =   0.15 t/s
+4.56.319.776 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  36855, progress = 0.17, t =  50.92 s / 723.76 tokens per second
+5.03.166.927 I slot print_timing: id  1 | task 543 | n_gen =    508, tg =   5.67 t/s, tg_3s =   0.15 t/s
+5.03.166.940 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  40950, progress = 0.19, t =  57.77 s / 708.86 tokens per second
+5.10.026.284 I slot print_timing: id  1 | task 543 | n_gen =    509, tg =   5.28 t/s, tg_3s =   0.15 t/s
+5.10.026.299 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  45045, progress = 0.21, t =  64.63 s / 696.99 tokens per second
+5.17.017.013 I slot print_timing: id  1 | task 543 | n_gen =    510, tg =   4.93 t/s, tg_3s =   0.14 t/s
+5.17.017.027 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  49140, progress = 0.23, t =  71.62 s / 686.13 tokens per second
+5.24.116.268 I slot print_timing: id  1 | task 543 | n_gen =    511, tg =   4.62 t/s, tg_3s =   0.14 t/s
+5.24.116.282 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  53235, progress = 0.25, t =  78.72 s / 676.27 tokens per second
+5.31.107.633 I slot print_timing: id  1 | task 543 | prompt eval time =   60360.32 ms / 53187 tokens (    1.13 ms per token,   881.16 tokens per second)
+5.31.107.636 I slot print_timing: id  1 | task 543 |        eval time =  117311.35 ms /   512 tokens (  229.57 ms per token,     4.36 tokens per second)
+5.31.107.637 I slot print_timing: id  1 | task 543 |       total time =  177671.67 ms / 53699 tokens
+5.31.107.638 I slot print_timing: id  1 | task 543 |    graphs reused =       1005
+5.31.108.682 I slot      release: id  1 | task 543 | stop processing: n_tokens = 53698, truncated = 0
+5.31.108.699 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  57330, progress = 0.26, t =  85.71 s / 668.89 tokens per second
+5.36.883.810 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 582403037573
+5.36.885.785 W srv         alloc:  - making room for prompt cache entry, removing oldest entry (size = 3804.903 MiB)
+5.40.007.607 I slot launch_slot_: id  1 | task 1073 | processing task, is_child = 0
+5.40.007.618 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  61426, progress = 0.28, t =  91.49 s / 671.42 tokens per second
+5.45.483.000 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  65522, progress = 0.30, t = 100.09 s / 654.66 tokens per second
+5.52.878.782 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  69618, progress = 0.32, t = 107.48 s / 647.72 tokens per second
+6.00.451.563 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  73714, progress = 0.34, t = 115.05 s / 640.69 tokens per second
+6.08.274.259 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  77810, progress = 0.36, t = 122.88 s / 633.24 tokens per second
+6.16.303.977 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  81906, progress = 0.38, t = 130.91 s / 625.68 tokens per second
+6.24.416.042 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  86002, progress = 0.40, t = 139.02 s / 618.64 tokens per second
+6.32.682.854 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  90098, progress = 0.42, t = 147.29 s / 611.72 tokens per second
+6.41.384.947 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  94194, progress = 0.43, t = 155.99 s / 603.86 tokens per second
+6.50.350.875 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens =  98290, progress = 0.45, t = 164.95 s / 595.87 tokens per second
+6.59.310.727 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 102386, progress = 0.47, t = 173.91 s / 588.72 tokens per second
+7.08.481.397 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 106482, progress = 0.49, t = 183.08 s / 581.60 tokens per second
+7.18.125.358 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 110578, progress = 0.51, t = 192.73 s / 573.75 tokens per second
+7.27.972.081 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 114674, progress = 0.53, t = 202.57 s / 566.08 tokens per second
+7.37.850.877 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 118770, progress = 0.55, t = 212.45 s / 559.04 tokens per second
+7.47.885.141 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 122866, progress = 0.57, t = 222.49 s / 552.24 tokens per second
+7.58.047.876 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 126962, progress = 0.59, t = 232.65 s / 545.72 tokens per second
+8.08.441.179 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 131058, progress = 0.60, t = 243.04 s / 539.24 tokens per second
+8.18.916.761 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 135154, progress = 0.62, t = 253.52 s / 533.11 tokens per second
+8.29.719.417 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 139250, progress = 0.64, t = 264.32 s / 526.82 tokens per second
+8.40.583.428 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 143346, progress = 0.66, t = 275.19 s / 520.91 tokens per second
+8.51.467.008 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 147442, progress = 0.68, t = 286.07 s / 515.41 tokens per second
+9.02.553.211 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 151538, progress = 0.70, t = 297.16 s / 509.96 tokens per second
+9.13.821.498 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 155634, progress = 0.72, t = 308.42 s / 504.61 tokens per second
+9.25.250.595 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 159730, progress = 0.74, t = 319.85 s / 499.39 tokens per second
+9.36.942.466 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 163826, progress = 0.75, t = 331.54 s / 494.13 tokens per second
+9.48.688.441 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 167922, progress = 0.77, t = 343.29 s / 489.15 tokens per second
+10.00.841.582 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 172018, progress = 0.79, t = 355.44 s / 483.95 tokens per second
+10.12.775.518 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 176114, progress = 0.81, t = 367.38 s / 479.38 tokens per second
+10.24.892.948 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 180210, progress = 0.83, t = 379.50 s / 474.87 tokens per second
+10.31.168.081 W srv          stop: cancel task, id_task = 1073
+10.37.009.310 I slot      release: id  1 | task 1073 | stop processing: n_tokens = 53698, truncated = 0
+10.37.009.318 I slot get_availabl: id  1 | task -1 | selected slot by LRU, t_last = 582708938202
+10.37.011.595 I slot launch_slot_: id  1 | task 1105 | processing task, is_child = 0
+10.37.011.603 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 184306, progress = 0.85, t = 391.61 s / 470.63 tokens per second
+10.49.357.585 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 188402, progress = 0.87, t = 403.96 s / 466.39 tokens per second
+11.01.606.900 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 192498, progress = 0.89, t = 416.21 s / 462.50 tokens per second
+11.14.054.543 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 196594, progress = 0.91, t = 428.66 s / 458.63 tokens per second
+11.27.001.024 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 200690, progress = 0.92, t = 441.60 s / 454.46 tokens per second
+11.39.830.926 I slot print_timing: id  0 | task 1057 | prompt processing, n_tokens = 204786, progress = 0.94, t = 454.43 s / 450.64 tokens per second
+11.39.838.276 E init_batch: failed to prepare attention ubatches
+11.39.838.290 W decode: failed to find a memory slot for batch of size 4096
+11.39.838.380 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 0, n_batch = 2048, ret = 1
+11.46.356.043 E init_batch: failed to prepare attention ubatches
+11.46.356.052 W decode: failed to find a memory slot for batch of size 2048
+11.46.356.158 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 2048, n_batch = 2048, ret = 1
+11.46.361.304 E init_batch: failed to prepare attention ubatches
+11.46.361.312 W decode: failed to find a memory slot for batch of size 2048
+11.46.361.411 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 2048, n_batch = 1024, ret = 1
+11.49.693.936 E init_batch: failed to prepare attention ubatches
+11.49.693.946 W decode: failed to find a memory slot for batch of size 1024
+11.49.694.039 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3072, n_batch = 2048, ret = 1
+11.49.698.291 E init_batch: failed to prepare attention ubatches
+11.49.698.300 W decode: failed to find a memory slot for batch of size 1024
+11.49.698.394 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3072, n_batch = 1024, ret = 1
+11.49.702.645 E init_batch: failed to prepare attention ubatches
+11.49.702.651 W decode: failed to find a memory slot for batch of size 1024
+11.49.702.744 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3072, n_batch = 512, ret = 1
+11.53.633.779 E init_batch: failed to prepare attention ubatches
+11.53.633.786 W decode: failed to find a memory slot for batch of size 512
+11.53.633.881 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 2048, ret = 1
+11.53.637.885 E init_batch: failed to prepare attention ubatches
+11.53.637.892 W decode: failed to find a memory slot for batch of size 512
+11.53.637.986 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 1024, ret = 1
+11.53.641.993 E init_batch: failed to prepare attention ubatches
+11.53.641.999 W decode: failed to find a memory slot for batch of size 512
+11.53.642.095 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 512, ret = 1
+11.53.646.105 E init_batch: failed to prepare attention ubatches
+11.53.646.118 W decode: failed to find a memory slot for batch of size 512
+11.53.646.208 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 256, ret = 1
+11.53.650.159 E init_batch: failed to prepare attention ubatches
+11.53.650.164 W decode: failed to find a memory slot for batch of size 256
+11.53.650.260 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 128, ret = 1
+11.53.654.193 E init_batch: failed to prepare attention ubatches
+11.53.654.197 W decode: failed to find a memory slot for batch of size 128
+11.53.654.291 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3584, n_batch = 64, ret = 1
+11.54.426.381 E init_batch: failed to prepare attention ubatches
+11.54.426.387 W decode: failed to find a memory slot for batch of size 448
+11.54.426.495 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 2048, ret = 1
+11.54.431.187 E init_batch: failed to prepare attention ubatches
+11.54.431.191 W decode: failed to find a memory slot for batch of size 448
+11.54.431.285 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 1024, ret = 1
+11.54.435.186 E init_batch: failed to prepare attention ubatches
+11.54.435.189 W decode: failed to find a memory slot for batch of size 448
+11.54.435.285 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 512, ret = 1
+11.54.439.254 E init_batch: failed to prepare attention ubatches
+11.54.439.257 W decode: failed to find a memory slot for batch of size 448
+11.54.439.353 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 256, ret = 1
+11.54.443.227 E init_batch: failed to prepare attention ubatches
+11.54.443.231 W decode: failed to find a memory slot for batch of size 256
+11.54.443.326 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 128, ret = 1
+11.54.447.198 E init_batch: failed to prepare attention ubatches
+11.54.447.202 W decode: failed to find a memory slot for batch of size 128
+11.54.447.297 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 64, ret = 1
+11.54.451.317 E init_batch: failed to prepare attention ubatches
+11.54.451.322 W decode: failed to find a memory slot for batch of size 64
+11.54.451.438 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 32, ret = 1
+11.54.455.391 E init_batch: failed to prepare attention ubatches
+11.54.455.395 W decode: failed to find a memory slot for batch of size 32
+11.54.455.494 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 16, ret = 1
+11.54.459.365 E init_batch: failed to prepare attention ubatches
+11.54.459.368 W decode: failed to find a memory slot for batch of size 16
+11.54.459.464 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3648, n_batch = 8, ret = 1
+11.54.564.960 E init_batch: failed to prepare attention ubatches
+11.54.564.967 W decode: failed to find a memory slot for batch of size 440
+11.54.565.058 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 2048, ret = 1
+11.54.569.015 E init_batch: failed to prepare attention ubatches
+11.54.569.020 W decode: failed to find a memory slot for batch of size 440
+11.54.569.122 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 1024, ret = 1
+11.54.573.147 E init_batch: failed to prepare attention ubatches
+11.54.573.151 W decode: failed to find a memory slot for batch of size 440
+11.54.573.247 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 512, ret = 1
+11.54.577.232 E init_batch: failed to prepare attention ubatches
+11.54.577.235 W decode: failed to find a memory slot for batch of size 440
+11.54.577.333 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 256, ret = 1
+11.54.581.231 E init_batch: failed to prepare attention ubatches
+11.54.581.235 W decode: failed to find a memory slot for batch of size 256
+11.54.581.331 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 128, ret = 1
+11.54.585.284 E init_batch: failed to prepare attention ubatches
+11.54.585.288 W decode: failed to find a memory slot for batch of size 128
+11.54.585.385 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 64, ret = 1
+11.54.589.237 E init_batch: failed to prepare attention ubatches
+11.54.589.240 W decode: failed to find a memory slot for batch of size 64
+11.54.589.360 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 32, ret = 1
+11.54.593.211 E init_batch: failed to prepare attention ubatches
+11.54.593.215 W decode: failed to find a memory slot for batch of size 32
+11.54.593.312 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 16, ret = 1
+11.54.597.167 E init_batch: failed to prepare attention ubatches
+11.54.597.171 W decode: failed to find a memory slot for batch of size 16
+11.54.597.269 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 8, ret = 1
+11.54.601.090 E init_batch: failed to prepare attention ubatches
+11.54.601.093 W decode: failed to find a memory slot for batch of size 8
+11.54.601.190 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3656, n_batch = 4, ret = 1
+11.54.655.199 E init_batch: failed to prepare attention ubatches
+11.54.655.205 W decode: failed to find a memory slot for batch of size 436
+11.54.655.298 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 2048, ret = 1
+11.54.659.192 E init_batch: failed to prepare attention ubatches
+11.54.659.197 W decode: failed to find a memory slot for batch of size 436
+11.54.659.291 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 1024, ret = 1
+11.54.663.167 E init_batch: failed to prepare attention ubatches
+11.54.663.171 W decode: failed to find a memory slot for batch of size 436
+11.54.663.287 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 512, ret = 1
+11.54.668.030 E init_batch: failed to prepare attention ubatches
+11.54.668.034 W decode: failed to find a memory slot for batch of size 436
+11.54.668.142 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 256, ret = 1
+11.54.671.987 E init_batch: failed to prepare attention ubatches
+11.54.671.990 W decode: failed to find a memory slot for batch of size 256
+11.54.672.085 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 128, ret = 1
+11.54.675.889 E init_batch: failed to prepare attention ubatches
+11.54.675.892 W decode: failed to find a memory slot for batch of size 128
+11.54.675.986 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 64, ret = 1
+11.54.679.814 E init_batch: failed to prepare attention ubatches
+11.54.679.817 W decode: failed to find a memory slot for batch of size 64
+11.54.679.920 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 32, ret = 1
+11.54.683.830 E init_batch: failed to prepare attention ubatches
+11.54.683.833 W decode: failed to find a memory slot for batch of size 32
+11.54.683.931 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 16, ret = 1
+11.54.687.795 E init_batch: failed to prepare attention ubatches
+11.54.687.797 W decode: failed to find a memory slot for batch of size 16
+11.54.687.895 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 8, ret = 1
+11.54.691.658 E init_batch: failed to prepare attention ubatches
+11.54.691.661 W decode: failed to find a memory slot for batch of size 8
+11.54.691.758 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 4, ret = 1
+11.54.695.541 E init_batch: failed to prepare attention ubatches
+11.54.695.545 W decode: failed to find a memory slot for batch of size 4
+11.54.695.644 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 2, ret = 1
+11.54.699.451 E init_batch: failed to prepare attention ubatches
+11.54.699.454 W decode: failed to find a memory slot for batch of size 2
+11.54.699.549 W srv        decode: failed to find free space in the KV cache, retrying with smaller batch size, off = 3660, n_batch = 1, ret = 1
+11.54.703.309 E init_batch: failed to prepare attention ubatches
+11.54.703.312 W decode: failed to find a memory slot for batch of size 1
+11.54.703.408 E srv        decode: Context size has been exceeded. off = 3660, n_batch = 1, ret = 1
+11.54.703.409 E srv    send_error: task id = 1057, error: Context size has been exceeded.
+11.54.703.413 I slot      release: id  0 | task 1057 | stop processing: n_tokens = 208882, truncated = 0
+11.54.703.432 W srv          stop: cancel task, id_task = 1057
+11.54.730.551 E srv    send_error: task id = 1105, error: Context size has been exceeded.
+11.54.730.555 I slot      release: id  1 | task 1105 | stop processing: n_tokens = 53698, truncated = 0
+11.54.730.649 W srv          stop: cancel task, id_task = 1105
+11.54.759.072 E srv  update_slots: decode() failed: Context size has been exceeded.
+11.54.759.233 I srv    operator(): operator(): cleaning up before exit...

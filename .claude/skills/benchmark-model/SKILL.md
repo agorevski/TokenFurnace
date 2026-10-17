@@ -94,14 +94,20 @@ targets/<target>/README.md
 targets/<target>/PERFORMANCE.md
 ```
 
-Every model target must have a committed `targets/<target>/benchmark.env`.
-Treat a missing baseline as a blocker and backfill it before testing an
-existing target. This is the target's runtime-independent baseline contract,
-not a runtime tuning profile. Define every comparison dimension explicitly:
+Every new benchmark target must supply a committed
+`targets/<target>/benchmark.env` and its exact API prompt fixture. An existing
+target without these is blocked for this comparison workflow: do not fall
+back to an ad-hoc prompt or backfill an unverified token count without the
+target's tokenizer. This is the target's runtime-independent baseline contract,
+not a runtime tuning profile.
+
+The checked-in reference is
+[`targets/qwen3.8-27b/benchmark.env`](../../../targets/qwen3.8-27b/benchmark.env),
+with these workload dimensions:
 
 ```bash
 # Served workload limits. Runtime profiles must resolve to these exact values.
-BENCHMARK_CONTEXT_SIZE=65536
+BENCHMARK_CONTEXT_SIZE=262144
 BENCHMARK_BATCH_SIZE=8192
 BENCHMARK_UBATCH_SIZE=2048
 
@@ -112,18 +118,20 @@ BENCHMARK_OUTPUT_TOKENS=128
 BENCHMARK_REPETITIONS=5
 
 # OpenAI-compatible API workload.
-BENCHMARK_API_PROMPT_FILE=targets/<target>/benchmark-prompt.txt
-BENCHMARK_API_PROMPT_TOKENS=4096
-BENCHMARK_API_OUTPUT_TOKENS=256
+BENCHMARK_API_PROMPT_FILE=targets/qwen3.8-27b/benchmark-prompt.txt
+BENCHMARK_API_PROMPT_SHA256=4afb1718fe125320e62ff99962e7fe9056bc3e14c4273840f4acf83182b2cefe
+BENCHMARK_API_PROMPT_TOKENS=32768
+BENCHMARK_API_OUTPUT_TOKENS=1024
 BENCHMARK_API_PREFILL_OUTPUT_TOKENS=1
-BENCHMARK_API_CONCURRENCY=16
-BENCHMARK_API_REQUESTS=64
+BENCHMARK_API_CONCURRENCY=1
+BENCHMARK_API_REQUESTS=1
+BENCHMARK_TEMPERATURE=0
 
 # One of: cold, warm. Do not mix states in one comparison.
 BENCHMARK_CACHE_STATE=cold
 ```
 
-Do not copy these example values blindly. Choose values that every runtime in
+Do not copy this target's values blindly. Choose values that every runtime in
 the planned comparison can support, then keep the file unchanged for the
 entire comparison series. If a model needs multiple workload classes, create
 separate, descriptively named baseline files such as
@@ -142,6 +150,18 @@ template and special tokens, has exactly `BENCHMARK_API_PROMPT_TOKENS`. Reuse
 the same bytes for every runtime. Record its SHA-256 and verify each API
 response's reported prompt-token count; a mismatch makes that result
 ineligible for an apples-to-apples comparison.
+
+The reference
+[`benchmark-prompt.txt`](../../../targets/qwen3.8-27b/benchmark-prompt.txt)
+is exactly **203,259 bytes**, with the SHA-256 above. It starts with benchmark
+ID `20260923-32k1k-v1` and asks for a compiler tutorial, followed by repeated
+compiler requirements. Use the complete checked-in file, not this description
+or a reconstructed excerpt. Its **32,768 input tokens** refer to the rendered
+chat request, including the target's chat template and special tokens, not a
+byte count or a tokenizer-independent property. All three API cases in section
+6 use this same fixture. Do not use `benchmark-api.py`'s default quicksort
+prompt, inline `--prompt`, or an independently generated substitute for
+baseline measurements.
 
 Follow nearby targets rather than adding target-specific launch scripts.
 `scripts/lib/common.sh` loads the hardware profile, then `target.env`, then the
@@ -326,6 +346,12 @@ loads the selected baseline, validates the profile's context, batching, and
 cache state, and uses the baseline's native prompt lengths, output length, and
 repetition count.
 
+Native `llama-bench` uses synthetic token sequences, **not**
+`benchmark-prompt.txt` or any text prompt. The reference baseline runs
+`(prompt, generation)` pairs `(512, 0)`, `(4096, 0)`, and `(0, 128)`, each
+with five repetitions. These are native prefill and decode tests, distinct
+from the 32,768-input/1,024-output API workload.
+
 ```bash
 set -o pipefail
 ./scripts/benchmark-native.sh "$TARGET" "$PROFILE" \
@@ -385,33 +411,60 @@ cp "$BENCHMARK_API_PROMPT_FILE" "$ARTIFACT_DIR/prompt.txt"
 sha256sum "$ARTIFACT_DIR/prompt.txt" | tee "$ARTIFACT_DIR/prompt.sha256"
 ```
 
-Run at least these API shapes when relevant:
+Use the checked-in ordered series runner with the selected baseline and the
+already healthy server. The runner invokes `scripts/benchmark-model.sh`,
+which invokes the non-streaming measurement harness
+`scripts/benchmark-api.py`; it does not start the server or run native tests.
+Choose a new output directory for every invocation; the runner refuses to
+overwrite an existing directory.
 
 ```bash
-# Baseline API workload. The harness loads prompt, output, concurrency,
-# request-count, temperature, and expected prompt-token values from BASELINE.
-./scripts/benchmark-model.sh "$TARGET" "$PROFILE" \
-  | tee "$ARTIFACT_DIR/api-decode.json"
-
-# Prefill-oriented request. Use one fixed UTF-8 prompt file for every profile.
-./scripts/benchmark-model.sh "$TARGET" "$PROFILE" -- \
-  --prompt-file "$ARTIFACT_DIR/prompt.txt" \
-  --max-tokens "$BENCHMARK_API_PREFILL_OUTPUT_TOKENS" \
-  | tee "$ARTIFACT_DIR/api-prefill.json"
-
-# Aggregate serving throughput.
-./scripts/benchmark-model.sh "$TARGET" "$PROFILE" -- \
-  --prompt-file "$ARTIFACT_DIR/prompt.txt" \
-  --max-tokens "$BENCHMARK_API_OUTPUT_TOKENS" \
-  --concurrency "$BENCHMARK_API_CONCURRENCY" \
-  --requests "$BENCHMARK_API_REQUESTS" \
-  | tee "$ARTIFACT_DIR/api-concurrency.json"
+BASELINE="$BASELINE" ./scripts/benchmark-series.sh "$TARGET" "$PROFILE" \
+  --output-dir "$ARTIFACT_DIR/api-series"
 ```
 
-The API harness uses temperature zero. Its prompt rate is end-to-end and, for
-the prefill test, includes HTTP plus one generated token. Do not label it as a
-kernel-only prefill rate. The concurrent result reports aggregate throughput
-and mean single-request output rate; keep them distinct.
+For example, after preparing the run directory, start the reference GPU-3
+server with `PROFILE=llama-cpp-q4km-1gpu-ctx262k-prefill` as above. This profile
+matches the 262,144-token context and disables prompt caching; the regular
+`llama-cpp-q4km-1gpu` profile does not match this baseline. Then run:
+
+```bash
+BASELINE=targets/qwen3.8-27b/benchmark.env \
+  ./scripts/benchmark-series.sh qwen3.8-27b llama-cpp-q4km-1gpu-ctx262k-prefill \
+  --output-dir "$ARTIFACT_DIR/api-series"
+```
+
+The exact ordered cases are:
+
+| Order / artifact | Prompt | Output limit | Concurrency / requests | Metric |
+|---|---|---|---|---|
+| 1. `api-decode.json` | Baseline `BENCHMARK_API_PROMPT_FILE` | `BENCHMARK_API_OUTPUT_TOKENS` | Always 1 / 1 | Single-request elapsed time and end-to-end output tok/s |
+| 2. `api-prefill.json` | Same exact file | `BENCHMARK_API_PREFILL_OUTPUT_TOKENS` | Always 1 / 1 | End-to-end prompt tok/s with minimal generation |
+| 3. `api-throughput.json` | Same exact file for every request | `BENCHMARK_API_OUTPUT_TOKENS` | `BENCHMARK_API_CONCURRENCY` / `BENCHMARK_API_REQUESTS` | Aggregate serving throughput when multiple requests run; single-request metrics for 1 / 1 |
+
+Thus the reference runs **32,768 → 1,024**, **32,768 → 1**, then
+**32,768 → 1,024** tokens, all at temperature zero and concurrency/request
+count 1/1. The last case intentionally repeats the baseline workload; it is
+**not a concurrency sweep**. For true concurrent-load measurements, commit a
+separate baseline such as `targets/$TARGET/benchmark-throughput.env` with
+explicit concurrency greater than one and a sufficient request count, retain
+the same verified prompt contract, and select it via `BASELINE`. No such
+alternative is implied by the reference fixture.
+
+Keep `comparison-manifest.env`, the three JSON files, prompt/baseline
+snapshots, and runner logs from the series output directory. The manifest
+records the selected baseline, not three different prompt texts; the ordered
+case overrides above distinguish the single-request tests from the baseline
+throughput counts.
+
+The reference baseline fixes temperature zero. All API rates include HTTP
+and the complete non-streaming response latency: output tok/s includes
+prefill, and the prefill-oriented prompt rate includes one generated token.
+Neither is a kernel-only rate or an isolated decode rate. The harness does not
+measure streaming TTFT or TPOT. Multi-request output distinguishes
+`aggregate_output_tokens_per_second` from
+`mean_single_request_tokens_per_second`; the 1/1 path instead emits
+`output_tokens_per_second` and `elapsed_seconds`.
 
 After every API command, require the reported prompt-token count to equal
 `BENCHMARK_API_PROMPT_TOKENS` and the completion-token count to equal the
@@ -421,9 +474,15 @@ runs separately; do not mix them with fixed-output throughput results.
 Warm up model-specific JIT compilation before timed steady-state requests, but
 save and label the first-request result separately. For cache-controlled tests:
 
+- the series reuses identical prompt bytes in order; it does not flush server
+  caches or restart the server between cases;
 - compare cold and warm runs only with byte-identical prompts;
 - record whether llama.cpp prompt caching or vLLM APC is enabled;
-- create a dedicated no-cache profile when measuring cache-cold behavior;
+- use a validated no-cache profile when measuring the cold reference series;
+  otherwise later cases (or a warm-up) may reuse the first request's prefix
+  and cannot be reported as cold;
+- separate JIT warm-up from the measured series and verify it has not primed
+  a cache used by the timed requests; the runner performs no implicit warm-up;
 - do not mix cached and uncached requests in one aggregate.
 
 After each profile:

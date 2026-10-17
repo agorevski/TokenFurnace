@@ -78,7 +78,7 @@ def main():
 
     prompt = args.prompt
     if args.prompt_file:
-        with open(args.prompt_file, encoding="utf-8") as prompt_file:
+        with open(args.prompt_file, encoding="utf-8", newline="") as prompt_file:
             prompt = prompt_file.read()
 
     # Single-request path keeps the original output shape for compatibility.

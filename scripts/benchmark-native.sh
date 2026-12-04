@@ -50,7 +50,7 @@ case "$BACKEND" in
 
     args=(
       -m "$MODEL"
-      -ngl 99
+      -ngl "${N_GPU_LAYERS:-99}"
       -sm "${SPLIT_MODE:-layer}"
       -ts "$bench_tensor_split"
       -fa "${FLASH_ATTN:-on}"
@@ -64,6 +64,12 @@ case "$BACKEND" in
       -pg "0,$BENCHMARK_OUTPUT_TOKENS"
       -o json
     )
+    if [[ -n "${OVERRIDE_TENSOR:-}" ]]; then
+      args+=(-ot "$OVERRIDE_TENSOR")
+    fi
+    if [[ -n "${LOAD_MODE:-}" ]]; then
+      args+=(-lm "$LOAD_MODE")
+    fi
     ;;
   ninfer)
     benchmark=$NINFER_BUILD_DIR/bench/ninfer_bench

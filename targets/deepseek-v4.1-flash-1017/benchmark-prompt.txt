@@ -1,0 +1,2 @@
+Benchmark ID: deepseek-1017-short-v1.
+Explain how a compiler turns source code into machine code. Cover lexical analysis, parsing, type checking, intermediate representations, optimization, register allocation, and code generation. Use concrete examples and continue explaining until the output limit.

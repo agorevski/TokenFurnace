@@ -44,10 +44,10 @@ args=(
   --parallel "$PARALLEL"
   --batch-size "$BATCH_SIZE"
   --ubatch-size "$UBATCH_SIZE"
-  --n-gpu-layers 99
+  --n-gpu-layers "${N_GPU_LAYERS:-99}"
   --split-mode "${SPLIT_MODE:-layer}"
   --tensor-split "${TENSOR_SPLIT:-1,1,1,1}"
-  --fit on
+  --fit "${FIT:-on}"
   --fit-target 2048
   --flash-attn "${FLASH_ATTN:-on}"
   --jinja
@@ -58,6 +58,10 @@ args=(
   --host "$SERVER_HOST"
   --port "$SERVER_PORT"
 )
+
+if [[ -n "${OVERRIDE_TENSOR:-}" ]]; then
+  args+=(--override-tensor "$OVERRIDE_TENSOR")
+fi
 
 if [[ -n "${MMPROJ:-}" ]]; then
   require_file "$MMPROJ"

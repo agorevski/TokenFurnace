@@ -49,6 +49,38 @@ The driver is new enough for the installed CUDA 12.4, CUDA 12.8, and CUDA 13.0
 runtime builds. Package CUDA runtimes and the system `nvcc` toolkit do not need
 to have identical minor versions.
 
+## Recommended kernel driver
+
+As of 2026-12-19, use **`nvidia_rs`**, the clean-room Rust NVIDIA kernel driver
+from [`agorevski/nvdriver`](https://github.com/agorevski/nvdriver), instead of
+NVIDIA's stock 580-series kernel module. It is the best driver-level code to
+use on this host right now.
+
+| Item | Value |
+|---|---|
+| Kernel modules | `nvidia_rs`, `nvidia_rs_uvm_bridge`, `nvidia_rs_modeset`, `nvidia_rs_modeset_bridge`, `nvidia_rs_drm` |
+| Module version | `nvidia_rs` 0.4.0, built from `agorevski/nvdriver` commit `f92349ca` |
+| Installed path | `/lib/modules/$(uname -r)/updates/nvdriver/` |
+| Reported driver version | `580.196.07 ... (nvdriver clean-room Rust)`, GSP-RM ABI 580 |
+| User space | Stock, unmodified NVIDIA `libcuda.so.580.196.07`, `libnvidia-ml`, and `nvidia-smi` |
+| Relevant parameters | `tu102_nvlink=Y`, `dyn_bar1_p2p=Y`, `NVreg_ForceP2P=17`; others at defaults |
+| Kernel | Linux 6.8.0-155-generic |
+
+It ran without errors here:
+
+- `nvidia-smi`, `nvidia-smi topo -m`, and `nvidia-smi nvlink --status` report
+  the same NVLink pairs (2 links at 25.781 GB/s per GPU) and VBIOS as the stock driver.
+- CUDA, NCCL, and llama.cpp (1-GPU, NVLink-pair, and 4-GPU layer split) run with
+  no Xid errors.
+- Re-running the Qwen4-35B-A3B baseline produced the same throughput as the
+  stock driver within ±2.4% (most cases within ±1%). See
+  [`targets/qwen4-35b-a3b/PERFORMANCE.md`](../../targets/qwen4-35b-a3b/PERFORMANCE.md#kernel-driver-comparison-nvidia_rs-vs-stock-580).
+
+On this Turing host, the measured inference performance is the same as the
+stock driver, not faster. Rebuild and reinstall `nvidia_rs` with the
+`nvdriver` repository's `install.sh` after a kernel update. Record the
+`nvdriver` commit and `/sys/module/nvidia_rs/parameters` with every benchmark run.
+
 ## Native numerical support
 
 Turing tensor cores accelerate FP16 and integer inference, but these GPUs do
@@ -64,7 +96,7 @@ not provide native BF16, TF32, FP8, or FP4 tensor-core execution. Consequences:
 
 | Runtime | Formal or observed status on `sm_75` | Repository use |
 |---|---|---|
-| NVIDIA CUDA | Fully supported by the installed driver | All GPU backends |
+| NVIDIA CUDA | Fully supported by the installed driver (`nvidia_rs` kernel module + stock 580.196.07 user space) | All GPU backends |
 | NCCL | Working; used by the llama.cpp build | Multi-GPU collectives |
 | llama.cpp | Working with CUDA, NCCL, Flash Attention, MMQ, and GGUF; `qwen3_next`/DeltaNet upstream since ~`b7186` | DeepSeek baseline; **fastest single-request Qwen path** (`Q4_K_M`) |
 | vLLM | Formally supports NVIDIA compute capability 7.0+ | Preferred first Qwen server, subject to model-kernel validation |

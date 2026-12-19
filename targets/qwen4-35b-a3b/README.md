@@ -7,12 +7,12 @@ using the Unsloth UD-Q4_K_M GGUF on llama.cpp.
 
 | Profile | GPUs | Purpose |
 |---|---|---|
-| `llama-cpp-q4km-1gpu` (default) | GPU 3 | Single-stream latency baseline |
+| `llama-cpp-q4km-1gpu` (default) | GPU 3 | Single-stream latency baseline, 512k context |
 | `llama-cpp-q4km-nvlink-2gpu` | GPUs 2,3 (NVLink pair) | Layer split within one NVLink pair |
 | `llama-cpp-q4km-4gpu` | GPUs 0-3 | Layer split across both pairs (PCIe between pairs) |
 
-All profiles use context 262144, batch 8192, ubatch 2048, and prompt cache
-off (cold baseline). See [PERFORMANCE.md](PERFORMANCE.md) for measured results.
+The 1-GPU and 4-GPU profiles use context 524288; the NVLink 2-GPU profile uses 262144. All profiles use
+batch 8192, ubatch 2048, and prompt cache off (cold baseline). See [PERFORMANCE.md](PERFORMANCE.md) for measured results.
 
 ## Setup
 

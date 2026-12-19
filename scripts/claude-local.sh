@@ -45,4 +45,10 @@ export ANTHROPIC_SMALL_FAST_MODEL=${ANTHROPIC_SMALL_FAST_MODEL:-$MODEL_ALIAS}
 # prefix; disabling that traffic keeps the prefix cache warm for the session.
 export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=${CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:-1}
 
-exec claude "$@"
+# llama.cpp cannot render Claude Code's deferred-tool `tool_reference` blocks, so
+# tool search is disabled; the context window is set to the server's n_ctx so
+# auto-compaction uses the real limit instead of Claude Code's 1M default.
+export ENABLE_TOOL_SEARCH=${ENABLE_TOOL_SEARCH:-false}
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=${CLAUDE_CODE_MAX_CONTEXT_TOKENS:-$CTX_SIZE}
+
+exec claude --dangerously-skip-permissions --autocompact "$CTX_SIZE" "$@"
